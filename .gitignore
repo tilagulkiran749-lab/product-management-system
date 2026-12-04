@@ -32,8 +32,8 @@ build/
 ### VS Code ###
 .vscode/
 
-### H2 Database files ###
-data/
+
+
 
 ### Bob AI artifacts ###
 .bob/
