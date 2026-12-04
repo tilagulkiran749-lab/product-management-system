@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product's — Product & Inventory Management</title>
+  
+  <!-- Bootstrap 5 CSS & Google Fonts -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- ==================== 1. LEFT SIDEBAR ==================== -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <span class="brand-logo">Product's</span>
+          <span class="brand-dot"></span>
+        </div>
+
+        <nav>
+          <ul class="nav-menu">
+            <li>
+              <a class="nav-link active" data-nav="dashboard" id="navDashboard">
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <span>Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" data-nav="addproduct" id="navAddProduct">
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="16"></line>
+                  <line x1="8" y1="12" x2="16" y2="12"></line>
+                </svg>
+                <span>Add Product</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" data-nav="reports" id="navReports">
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+                <span>Reports</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" data-nav="lowstock" id="navLowStock">
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                  <line x1="12" y1="9" x2="12" y2="13"></line>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <span>Low Stock</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Bottom Card in Mustard Yellow (Reference: "Your Level Up with Plus") -->
+      <div class="sidebar-promo-card">
+        <div class="promo-badge">
+          <svg viewBox="0 0 24 24">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </div>
+        <div class="promo-title">Low Stock Alert</div>
+        <p class="promo-desc" id="promoLowStockDesc">Monitoring catalog for items under 10 units.</p>
+        <button class="promo-btn" id="promoReviewBtn">
+          <span>Review Stock</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==================== 2. MAIN WRAPPER ==================== -->
+    <main class="main-wrapper">
+      
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" class="search-input" id="searchInput" placeholder="Search products by name or category...">
+        </div>
+
+        <div class="topbar-actions">
+          <div class="stats-chip">
+            <svg viewBox="0 0 24 24">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+            <span id="chipProductCount">0 Products in Stock</span>
+          </div>
+
+          <button class="btn-add-primary" id="btnOpenAddModal">
+            <svg viewBox="0 0 24 24" fill="none">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Add Product</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Content Grid: Main Column (70%) + Right Column (30%) -->
+      <div class="content-grid" id="contentGrid">
+        
+        <!-- Left/Center Column -->
+        <div class="primary-column">
+
+          <!-- 3. Hero Banner (Warm Beige with 3 Tall Colored Cards) -->
+          <section class="hero-banner" id="heroBanner">
+            <div class="hero-info">
+              <span class="hero-subtitle">Inventory Overview</span>
+              <h1 class="hero-title" id="heroHeadline">Loading stock...</h1>
+              <button class="hero-btn" id="heroViewReportsBtn">
+                <span>View Reports</span>
+                <svg viewBox="0 0 24 24" fill="none">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </button>
+            </div>
+
+            <!-- 3 Tall Colored Cards (Cream, Yellow, Purple with Geometric Vectors) -->
+            <div class="hero-cards-deck">
+              <!-- Card 1: Cream -->
+              <div class="hero-card hero-card-cream">
+                <div>
+                  <div class="hero-card-num">01</div>
+                  <div class="hero-card-title" id="heroCard1Title">Total<br>Catalog: 0</div>
+                </div>
+                <div class="hero-card-art">
+                  <svg viewBox="0 0 80 80" fill="none">
+                    <rect x="15" y="25" width="50" height="40" rx="4" stroke="#1c1b18" stroke-width="1.8"></rect>
+                    <rect x="25" y="15" width="50" height="40" rx="4" stroke="#8866bd" stroke-width="1.8" stroke-dasharray="3 3"></rect>
+                    <line x1="15" y1="40" x2="65" y2="40" stroke="#1c1b18" stroke-width="1.2"></line>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Card 2: Mustard Yellow -->
+              <div class="hero-card hero-card-yellow">
+                <div>
+                  <div class="hero-card-num">02</div>
+                  <div class="hero-card-title" id="heroCard2Title">Low<br>Stock (0)</div>
+                </div>
+                <div class="hero-card-art">
+                  <svg viewBox="0 0 80 80" fill="none">
+                    <circle cx="40" cy="45" r="28" stroke="#1c1b18" stroke-width="1.8"></circle>
+                    <ellipse cx="40" cy="45" rx="14" ry="28" stroke="#1c1b18" stroke-width="1.5"></ellipse>
+                    <line x1="12" y1="45" x2="68" y2="45" stroke="#1c1b18" stroke-width="1.5"></line>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Card 3: Soft Purple -->
+              <div class="hero-card hero-card-purple">
+                <div>
+                  <div class="hero-card-num">03</div>
+                  <div class="hero-card-title" id="heroCard3Title">Top Category<br>—</div>
+                </div>
+                <div class="hero-card-art">
+                  <svg viewBox="0 0 80 80" fill="none">
+                    <path d="M20 70V30C20 18.9543 28.9543 10 40 10C51.0457 10 60 18.9543 60 30V70" stroke="#ffffff" stroke-width="2"></path>
+                    <line x1="20" y1="50" x2="60" y2="50" stroke="#ffffff" stroke-width="1.5"></line>
+                    <line x1="20" y1="35" x2="60" y2="35" stroke="#ffffff" stroke-width="1.5"></line>
+                    <circle cx="40" cy="25" r="4" fill="#f7bf24"></circle>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. Interactive Reports View (Tabs for Price, Category, Top Stock) -->
+          <section class="reports-view" id="reportsSection">
+            <div class="reports-tabs">
+              <button class="report-tab-btn active" data-report="price">Price Threshold</button>
+              <button class="report-tab-btn" data-report="category">Category Filter</button>
+              <button class="report-tab-btn" data-report="topstock">Top Stocked</button>
+            </div>
+
+            <!-- Price Filter Tab Content -->
+            <div class="report-filter-bar" id="filterPriceBar">
+              <input type="number" class="filter-input" id="repMinPriceInput" placeholder="Min Price (₹ e.g. 500.00)" step="0.01" min="0">
+              <button class="btn-run-report" id="btnFilterPrice">Filter by Price</button>
+            </div>
+
+            <!-- Category Filter Tab Content -->
+            <div class="report-filter-bar" id="filterCategoryBar" style="display: none;">
+              <input type="text" class="filter-input" id="repCategoryInput" list="categoryOptions" placeholder="Category (e.g. Electronics)">
+              <button class="btn-run-report" id="btnFilterCategory">Filter Category</button>
+            </div>
+
+            <!-- Top Stock Limit Tab Content -->
+            <div class="report-filter-bar" id="filterTopStockBar" style="display: none;">
+              <input type="number" class="filter-input" id="repLimitInput" placeholder="Top N Limit (e.g. 5)" min="1" value="5">
+              <button class="btn-run-report" id="btnFilterTopStock">Get Top Stock</button>
+            </div>
+          </section>
+
+          <!-- 5. Main Product Module Section (Like "Work and office" Module in Screenshot) -->
+          <section class="main-catalog-section">
+            <div class="section-header">
+              <div>
+                <div class="section-label" id="catalogSectionLabel">Catalog inventory</div>
+                <h2 class="section-title" id="catalogSectionTitle">All products</h2>
+              </div>
+              <div class="progress-widget">
+                <div class="progress-track">
+                  <div class="progress-fill" id="overallStockProgress" style="width: 0%;"></div>
+                </div>
+                <span class="progress-text" id="overallStockText">0% Stocked</span>
+              </div>
+            </div>
+
+            <!-- Product Rows Container -->
+            <div class="product-list" id="productListContainer">
+              <!-- Dynamically rendered via app.js -->
+            </div>
+          </section>
+
+        </div>
+
+        <!-- ==================== 3. RIGHT COLUMN ("SCHEDULED" STYLE) ==================== -->
+        <aside class="right-column" id="rightColumn">
+          
+          <!-- Top Section: Low Stock Cards -->
+          <div class="scheduled-section">
+            <div class="panel-header">
+              <h3 class="panel-title">Low Stock</h3>
+              <a class="panel-link" id="seeAllLowStock">See all</a>
+            </div>
+            
+            <div class="timeline-tag">Critical &bull; &lt; 10 units</div>
+
+            <div class="info-cards-stack" id="lowStockCardsContainer">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- Bottom Section: Top Stock Cards -->
+          <div class="scheduled-section">
+            <div class="panel-header">
+              <h3 class="panel-title">Top Stocked</h3>
+              <a class="panel-link" id="seeAllTopStock">See all</a>
+            </div>
+
+            <div class="timeline-tag">Highest quantity</div>
+
+            <div class="info-cards-stack" id="topStockCardsContainer">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+        </aside>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- ==================== 4. SLIDE-IN DRAWER (ADD & EDIT PRODUCT) ==================== -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="productDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerHeading">
+    <div>
+      <div class="drawer-header">
+        <h2 class="drawer-title" id="drawerHeading">Add Product</h2>
+        <button class="drawer-close" id="btnCloseDrawer" aria-label="Close drawer">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <form id="productForm" novalidate>
+        <input type="hidden" id="formProductId">
+
+        <div class="form-group">
+          <label class="form-label" for="formProductName">Product Name</label>
+          <input type="text" class="form-input" id="formProductName" placeholder="e.g. Ergonomic Keyboard" maxlength="100" autocomplete="off" pattern="[\p{L} ]+" title="Use letters and spaces only" aria-describedby="errProductName" required>
+          <span class="field-error" id="errProductName"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="formCategory">Category</label>
+          <input type="text" class="form-input" id="formCategory" list="categoryOptions"
+                 placeholder="Choose or type a category" maxlength="60" autocomplete="off" required>
+          <datalist id="categoryOptions"></datalist>
+          <small class="form-hint">Choose a suggestion or type a new category. New categories are remembered on this device.</small>
+          <span class="field-error" id="errCategory"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="formPrice">Price (₹ INR)</label>
+          <input type="number" class="form-input" id="formPrice" placeholder="0.00" step="0.01" min="0.01" required>
+          <span class="field-error" id="errPrice"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="formQuantity">Quantity</label>
+          <input type="number" class="form-input" id="formQuantity" placeholder="0" min="0" required>
+          <span class="field-error" id="errQuantity"></span>
+        </div>
+      </form>
+    </div>
+
+    <div class="drawer-actions">
+      <button type="button" class="btn-cancel" id="btnCancelDrawer">Cancel</button>
+      <button type="submit" form="productForm" class="btn-submit" id="btnSaveProduct">Save Product</button>
+    </div>
+  </aside>
+
+  <!-- ==================== 5. DELETE CONFIRMATION MODAL ==================== -->
+  <div class="modal-backdrop" id="deleteModalBackdrop">
+    <div class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h3 class="modal-title" id="modalTitle">Delete Product</h3>
+      <p class="modal-message" id="deleteModalMessage">Are you sure you want to delete this product? This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" id="btnCancelDelete">Cancel</button>
+        <button type="button" class="btn-danger" id="btnConfirmDelete">Delete Product</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 6. TOAST NOTIFICATIONS ==================== -->
+  <div class="toast-container" id="toastContainer" role="status" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- Bootstrap 5 Bundle JS & App Script -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

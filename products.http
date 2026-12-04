@@ -1,0 +1,108 @@
+### ==============================================================================
+### Product's REST API - VS Code REST Client Test Suite (Currency: INR ₹)
+### ==============================================================================
+
+@baseUrl = http://localhost:8080/api/v1/products
+
+### ------------------------------------------------------------------------------
+### 1. ProductAdd - Create a new product (Expect: 201 Created)
+### ------------------------------------------------------------------------------
+# @name createProduct
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "productName": "Wireless Mechanical Keyboard",
+  "category": "Electronics",
+  "price": 2499.00,
+  "quantity": 25
+}
+
+### ------------------------------------------------------------------------------
+### 2. ProductAdd - Create a second product (Low Stock < 10) (Expect: 201 Created)
+### ------------------------------------------------------------------------------
+# @name createLowStockProduct
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "productName": "USB-C Multiport Hub",
+  "category": "Electronics",
+  "price": 899.00,
+  "quantity": 4
+}
+
+### ------------------------------------------------------------------------------
+### 3. ProductAdd - Create a third product in another category (Expect: 201 Created)
+### ------------------------------------------------------------------------------
+# @name createFurnitureProduct
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "productName": "Ergonomic Office Chair",
+  "category": "Furniture",
+  "price": 7499.00,
+  "quantity": 15
+}
+
+### ------------------------------------------------------------------------------
+### 4. ProductDisplay - Retrieve all products (Expect: 200 OK)
+### ------------------------------------------------------------------------------
+GET {{baseUrl}}
+
+### ------------------------------------------------------------------------------
+### 5. ProductGetById - Retrieve product by ID (Expect: 200 OK)
+### ------------------------------------------------------------------------------
+GET {{baseUrl}}/1
+
+### ------------------------------------------------------------------------------
+### 6. ProductUpdate - Update an existing product (Expect: 200 OK)
+### ------------------------------------------------------------------------------
+PUT {{baseUrl}}/1
+Content-Type: application/json
+
+{
+  "productName": "Wireless Mechanical Keyboard (RGB Pro)",
+  "category": "Electronics",
+  "price": 2799.00,
+  "quantity": 30
+}
+
+### ------------------------------------------------------------------------------
+### 7. Rep: Price - Query products with price >= minPrice (Expect: 200 OK)
+### ------------------------------------------------------------------------------
+GET {{baseUrl}}/reports/price?minPrice=1000.00
+
+### ------------------------------------------------------------------------------
+### 8. Rep: Category - Query products by category case-insensitive (Expect: 200 OK)
+### ------------------------------------------------------------------------------
+GET {{baseUrl}}/reports/category?category=electronics
+
+### ------------------------------------------------------------------------------
+### 9. Rep: TopStock - Query top N products by stock descending (Expect: 200 OK)
+### ------------------------------------------------------------------------------
+GET {{baseUrl}}/reports/top-stock?limit=2
+
+### ------------------------------------------------------------------------------
+### 10. ProductDelete - Delete a product by ID (Expect: 204 No Content)
+### ------------------------------------------------------------------------------
+DELETE {{baseUrl}}/2
+
+### ------------------------------------------------------------------------------
+### 11. Error Case: Invalid Input - Validation & Business Rule failure (Expect: 400 Bad Request)
+### ------------------------------------------------------------------------------
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "productName": "",
+  "category": "",
+  "price": -10.00,
+  "quantity": -5
+}
+
+### ------------------------------------------------------------------------------
+### 12. Error Case: Not Found - Non-existent Product ID (Expect: 404 Not Found)
+### ------------------------------------------------------------------------------
+GET {{baseUrl}}/99999
