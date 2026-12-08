@@ -325,7 +325,7 @@ Custom category suggestions are browser-specific. The selected category itself i
 
 👨‍💻 Author
 
-Developed by: Your Full Name
+Developed by: Kiran Tilagul
 
 USN: 4AL24CS107
 Department: Computer science and engineering
