@@ -298,3 +298,42 @@ Triggered when querying, updating, or deleting a non-existent ID:
 - The form validates positive prices and whole-number quantities before submitting.
 
 Custom category suggestions are browser-specific. The selected category itself is stored with the product in the H2 database, so it remains part of the product record when the application is opened elsewhere.
+
+📸 Application Screenshots
+1. Home Screen
+
+!Home Screen
+
+2. Add Product
+
+!Add Product
+
+3. Edit Product
+
+!Edit Product
+
+4. Low Stock Products
+
+!Low Stock Products
+
+5. Filter Products by Category
+
+!Filter Based on Category
+
+6. Filter Products by Price
+
+!Filter Based on Price
+
+7. Filter Products by Stock
+
+!Filter Based on Stock
+👨‍💻 Author
+
+Developed by: Your Full Name
+
+USN: 4AL24CS107
+Department: Computer science and engineering
+College: Alvas Engineering College
+Academic Project
+
+Developed as part of the academic project submission.
