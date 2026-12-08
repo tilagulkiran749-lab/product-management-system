@@ -295,6 +295,11 @@ Triggered when querying, updating, or deleting a non-existent ID:
 
 Custom category suggestions are browser-specific. The selected category itself is stored with the product in the H2 database, so it remains part of the product record when the application is opened elsewhere.
 
+##Live Demo link
+The application is deployed on Railway 
+
+Live Application:
+https://product-management-system-production-68ae3cd4.up.railway.app/
 
 ## 📸 Application Screenshots
 
