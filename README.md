@@ -299,34 +299,30 @@ Triggered when querying, updating, or deleting a non-existent ID:
 
 Custom category suggestions are browser-specific. The selected category itself is stored with the product in the H2 database, so it remains part of the product record when the application is opened elsewhere.
 
-📸 Application Screenshots
-1. Home Screen
 
-!Home Screen
+## 📸 Application Screenshots
 
-2. Add Product
+### 1. Home Screen
+![Home Screen](./images/assets/homescreen.png)
 
-!Add Product
+### 2. Add Product
+![Add Product](./images/assets/add_product.png)
 
-3. Edit Product
+### 3. Edit Product
+![Edit Product](./images/assets/edit_product.png)
 
-!Edit Product
+### 4. Low Stock Products
+![Low Stock Products](./images/assets/lowstock.png)
 
-4. Low Stock Products
+### 5. Filter Products by Category
+![Filter Based on Category](./images/assets/FilterBasedOnCategory.png)
 
-!Low Stock Products
+### 6. Filter Products by Price
+![Filter Based on Price](./images/assets/FilterBasedOnPrice.png)
 
-5. Filter Products by Category
+### 7. Filter Products by Stock
+![Filter Based on Stock](./images/assets/FilterBasedOnStock.png)
 
-!Filter Based on Category
-
-6. Filter Products by Price
-
-!Filter Based on Price
-
-7. Filter Products by Stock
-
-!Filter Based on Stock
 👨‍💻 Author
 
 Developed by: Your Full Name
