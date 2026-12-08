@@ -1,7 +1,3 @@
-#Output
-
-<img width="1920" height="1020" alt="Screenshot 2026-12-07 213852" src="https://github.com/user-attachments/assets/79719b19-56e8-448d-a7ae-0b43f6cd0331" />
-
 # Product's — REST API & Inventory Management
 
 A 4-tier RESTful API and modern dashboard built with **Spring Boot 4**, **Java 21**, **Spring Data JPA**, and **MySQL**, adhering to layered architecture principles and clean code practices. All prices are in Indian Rupees (₹ INR).
