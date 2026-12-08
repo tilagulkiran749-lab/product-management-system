@@ -1,0 +1,15 @@
+target/
+.git/
+.mvn/wrapper/maven-wrapper.jar
+data/
+.vscode/
+.settings/
+.bob/
+.postman/
+postman/
+images/
+Github.md
+*.md
+.classpath
+.project
+.factorypath
